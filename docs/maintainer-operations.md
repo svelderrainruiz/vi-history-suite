@@ -399,7 +399,9 @@ Expected host prerequisites:
 - VS Code plus `xvfb` for a headless integration-host display
 - LabVIEW for Linux 2026, including quarterly install dirs such as
   `LabVIEW-2026Q1-64` / `LabVIEW-2026Q3-64`
-- the Linux LabVIEW CLI launcher (`labviewcli` or the shared `nilvcli`)
+- the Linux LabVIEW CLI launcher: `LabVIEWCLI` from NI's
+  `ni-labview-command-line-interface` package (`/usr/local/bin/LabVIEWCLI`);
+  the older `labviewcli` and `nilvcli` names are still accepted
 - Git
 - Docker, for the linux-container comparison path
 - GitHub Actions runner application

@@ -34,6 +34,11 @@ This changelog records user-facing release history for `vi-history-suite`.
 
 ### Fixed
 
+- The Linux maintainer runner doctor (`scripts/checkMaintainerRunnerPrerequisites.js`) now finds the LabVIEW CLI
+  where NI's `ni-labview-command-line-interface` package installs it (`/usr/local/bin/LabVIEWCLI`,
+  `/usr/local/natinst/share/nilvcli/LabVIEWCLI`, or `LabVIEWCLI` on `PATH`), so
+  `linux-labview-maintainer.yml` no longer stops at Validate Runner Prerequisites on a host that has it
+  (svelderrainruiz/vi-history-suite#33, VHS-REQ-652).
 - The independent dev-tools release payload now ships the compiled MCP server's
   full transitive dependency closure (`out/semantic`, `out/reporting`,
   `out/dashboard`, `out/domain`, `out/git`, `out/support`, `out/tooling`). A
