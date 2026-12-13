@@ -177,8 +177,16 @@ function buildPrerequisiteContract(platform, env = process.env) {
         id: 'labview-cli',
         label: 'LabVIEW CLI',
         required: true,
-        candidatePaths: ['/usr/local/bin/labviewcli', '/usr/local/natinst/shared/nilvcli/nilvcli'],
-        commandNames: ['labviewcli', 'nilvcli'],
+        // NI's ni-labview-command-line-interface package installs these first two
+        // (same as LINUX_SHARED_LABVIEW_CLI_CANDIDATES in
+        // src/tooling/labviewInstallCatalog.ts); the lowercase names stay as fallbacks.
+        candidatePaths: [
+          '/usr/local/bin/LabVIEWCLI',
+          '/usr/local/natinst/share/nilvcli/LabVIEWCLI',
+          '/usr/local/bin/labviewcli',
+          '/usr/local/natinst/shared/nilvcli/nilvcli'
+        ],
+        commandNames: ['LabVIEWCLI', 'labviewcli', 'nilvcli'],
         remediation: 'Install the LabVIEW Command-Line Interface for Linux from NI.'
       }
     ];

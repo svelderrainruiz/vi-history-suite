@@ -3,6 +3,8 @@ import * as path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { LINUX_SHARED_LABVIEW_CLI_CANDIDATES } from '../../src/tooling/labviewInstallCatalog';
+
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const doctor = require('../../scripts/checkMaintainerRunnerPrerequisites.js') as {
   DEFAULT_WINDOWS_LOCAL_APP_DATA: string;
@@ -131,6 +133,33 @@ describe('checkMaintainerRunnerPrerequisites.buildPrerequisiteContract', () => {
 
   it('throws on an unsupported platform', () => {
     expect(() => doctor.buildPrerequisiteContract('darwin', {})).toThrow(/Unsupported maintainer runner platform/);
+  });
+});
+
+describe('checkMaintainerRunnerPrerequisites Linux LabVIEW CLI detection (#33)', () => {
+  const labviewCli = doctor.buildPrerequisiteContract('linux', {}).find((entry) => entry.id === 'labview-cli')!;
+
+  it.each(LINUX_SHARED_LABVIEW_CLI_CANDIDATES)(
+    'finds the CLI that NI installs at %s, the path the product itself uses (VHS-REQ-652.7)',
+    (installedPath) => {
+      const result = doctor.inspectPrerequisite(labviewCli, 'linux', {
+        env: { PATH: '' },
+        existsSync: (candidate) => candidate === installedPath
+      });
+      expect(result.satisfied).toBe(true);
+      expect(result.detectedPath).toBe(installedPath);
+      expect(result.detectedVia).toBe('path');
+    }
+  );
+
+  it('finds LabVIEWCLI on PATH when it is not at a known path (VHS-REQ-652.7)', () => {
+    const result = doctor.inspectPrerequisite(labviewCli, 'linux', {
+      env: { PATH: '/opt/ni/bin' },
+      existsSync: (candidate) => candidate === '/opt/ni/bin/LabVIEWCLI'
+    });
+    expect(result.satisfied).toBe(true);
+    expect(result.detectedPath).toBe('/opt/ni/bin/LabVIEWCLI');
+    expect(result.detectedVia).toBe('command');
   });
 });
 
